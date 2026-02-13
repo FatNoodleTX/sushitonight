@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Should we go out for sushi tonight?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="kosher-ribbon" aria-hidden="true">KOSHER MODE ACTIVE • HALACHIC FIREWALL ENABLED</div>
+  <div id="bhaMark" class="bha-mark" aria-hidden="true">ב״ה</div>
+  <main class="page">
+    <header id="heroCard" class="hero card stage-card hidden">
+      <p class="eyebrow">DINNER DECISION OFFICE</p>
+      <h1 id="siteTitle" class="site-title">Should We Go Out For Sushi Tonight?</h1>
+      <label class="mode-switch" for="kosherModeToggle">
+        <span class="mode-switch-label">Kosher Mode</span>
+        <input id="kosherModeToggle" type="checkbox" />
+        <span class="mode-switch-track" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <section id="preflightCard" class="card preflight stage-card hidden" aria-label="Decision prompts">
+      <div class="preflight-head">
+        <h2>Context Signals</h2>
+        <p id="preflightHint">Answer these before we begin analysis.</p>
+      </div>
+      <div id="promptList" class="prompt-list">
+        <article class="prompt" data-prompt-id="weekend">
+          <p>Is it a weekend?</p>
+          <div class="toggle-pair" role="group" aria-label="Weekend toggle">
+            <button type="button" class="toggle" data-value="yes">Yes</button>
+            <button type="button" class="toggle" data-value="no">No</button>
+          </div>
+        </article>
+        <article class="prompt" data-prompt-id="longDay">
+          <p>Was today unusually long?</p>
+          <div class="toggle-pair" role="group" aria-label="Long day toggle">
+            <button type="button" class="toggle" data-value="yes">Yes</button>
+            <button type="button" class="toggle" data-value="no">No</button>
+          </div>
+        </article>
+        <article class="prompt" data-prompt-id="budgetCare">
+          <p>Are we watching budget closely tonight?</p>
+          <div class="toggle-pair" role="group" aria-label="Budget toggle">
+            <button type="button" class="toggle" data-value="yes">Yes</button>
+            <button type="button" class="toggle" data-value="no">No</button>
+          </div>
+        </article>
+        <article class="prompt" data-prompt-id="wantFresh">
+          <p>Do we want something fresh and lighter?</p>
+          <div class="toggle-pair" role="group" aria-label="Fresh toggle">
+            <button type="button" class="toggle" data-value="yes">Yes</button>
+            <button type="button" class="toggle" data-value="no">No</button>
+          </div>
+        </article>
+        <article class="prompt" data-prompt-id="groupMood">
+          <p>Is everyone in a "treat yourself" mood?</p>
+          <div class="toggle-pair" role="group" aria-label="Mood toggle">
+            <button type="button" class="toggle" data-value="yes">Yes</button>
+            <button type="button" class="toggle" data-value="no">No</button>
+          </div>
+        </article>
+        <article class="prompt" data-prompt-id="babysitter">
+          <p>Is a babysitter available tonight?</p>
+          <div class="toggle-pair" role="group" aria-label="Babysitter toggle">
+            <button type="button" class="toggle" data-value="yes">Yes</button>
+            <button type="button" class="toggle" data-value="no">No</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="action-row">
+        <button id="analyzeBtn" class="btn" type="button">Analyze Deeply</button>
+        <p id="nudgeText" class="nudge" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="statusCard" class="status card stage-card hidden" aria-live="polite">
+      <div class="status-row">
+        <span class="label">Analysis Status</span>
+        <span id="statusText" class="value">Idle</span>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <p id="phaseText" class="phase">Awaiting executive mandate.</p>
+      <div class="analysis-live" aria-hidden="true">
+        <div class="analysis-live-head">
+          <span id="analysisSignalPill" class="signal-pill">Calibrating baseline</span>
+          <span id="analysisTimer" class="analysis-timer">00:00</span>
+        </div>
+        <ul id="analysisChecklist" class="analysis-checklist"></ul>
+      </div>
+    </section>
+
+    <section id="deck" class="deck hidden" aria-hidden="true">
+      <article id="summaryCard" class="card stage-card hidden">
+        <div class="summary-head">
+          <h2>Executive Summary</h2>
+          <button id="backHomeBtn" class="back-btn" type="button">
+            <span class="sushi-logo" aria-hidden="true"></span>
+            <span>Home</span>
+          </button>
+        </div>
+        <ul class="bullets">
+          <li>Decision domain: tonight's dinner optimization.</li>
+          <li>Options benchmarked: sushi, pizza, "whatever", and cereal.</li>
+          <li>Recommendation confidence: <strong id="confidenceText">0%</strong>.</li>
+        </ul>
+        <p id="kosherSummaryNote" class="kosher-summary-note hidden">
+          <span class="kosher-summary-tag">Halachic Note</span>
+          Reminder: Sushi bracha is usually MEZONOT (rice is the ikar). After-bracha: BOREI NEFASHOT. (Ask your LOR for edge cases / unusual rolls.)
+        </p>
+        <p id="swaySummary" class="sway-summary">Prompt influence not yet applied.</p>
+      </article>
+
+      <article id="matrixCard" class="card split stage-card hidden">
+        <div>
+          <h2>Decision Matrix</h2>
+          <table>
+            <thead>
+              <tr><th>Criterion</th><th>Weight</th><th>Sushi</th><th>Pizza</th><th>Cereal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Taste Joy</td><td>35%</td><td id="mTasteSushi">--</td><td>84</td><td>29</td></tr>
+              <tr><td>Regret Risk</td><td>20%</td><td id="mRegretSushi">--</td><td>61</td><td>43</td></tr>
+              <tr><td>Vibe Alignment</td><td>25%</td><td id="mVibeSushi">--</td><td>73</td><td>19</td></tr>
+              <tr><td>Cleanup Burden</td><td>20%</td><td id="mCleanSushi">--</td><td>55</td><td>91</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2>KPI Snapshot</h2>
+          <div class="kpis">
+            <div class="kpi"><span>Craving Index</span><strong id="kpiCraving">--</strong></div>
+            <div class="kpi"><span>Budget Tolerance</span><strong id="kpiBudget">--</strong></div>
+            <div class="kpi"><span>Soy Sauce Readiness</span><strong id="kpiSoy">--</strong></div>
+            <div class="kpi"><span>Chopstick Confidence</span><strong id="kpiStick">--</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="finalCard" class="card final-call stage-card hidden">
+        <h2>Final Recommendation</h2>
+        <p id="finalVerdict">Pending final partner review...</p>
+      </article>
+
+      <p id="resultStamp" class="result-stamp">Result stamped: --</p>
+      <p class="creator-footer"><a id="moreInfoLink" class="creator-link" href="#">More info</a></p>
+    </section>
+  </main>
+  <section id="loveOverlay" class="love-overlay hidden" aria-hidden="true">
+    <p class="love-overlay-text">made with love for bassie <span class="creator-heart" aria-hidden="true">♥</span></p>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
